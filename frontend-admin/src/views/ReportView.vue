@@ -14,15 +14,35 @@ const loading = ref(true)
 const radarRef = ref<HTMLDivElement | null>(null)
 const barRef = ref<HTMLDivElement | null>(null)
 
+function mapRiskLevel(level: string): 'low' | 'medium' | 'high' {
+  if (level === '重度') return 'high'
+  if (level === '中度') return 'medium'
+  return 'low'
+}
+
 onMounted(async () => {
-  if (!testStore.latestResult) {
+  const result = testStore.latestResult
+  if (!result) {
     router.push('/')
     return
   }
   try {
-    const res = await getReportApi(testStore.latestResult.id)
-    if (res.code === 200) {
-      report.value = res.data
+    // 仍调用接口拿 AI 分析与改善建议作为参考文本
+    const res = await getReportApi(result.id)
+    const remote = res.code === 200 ? res.data : null
+    // 报告核心数据（总分、维度、图表、风险）一律以本次测评结果为准，
+    // 避免刷新或多次测评后页面展示固定 mock 示例数据
+    report.value = {
+      id: result.id,
+      testResult: result,
+      riskLevel: mapRiskLevel(result.level),
+      chartData: result.dimensions.map((d) => ({
+        name: d.name,
+        value: d.score,
+        max: d.maxScore,
+      })),
+      aiAnalysis: remote?.aiAnalysis ?? result.levelDesc,
+      recommendations: remote?.recommendations ?? (result.suggestion ? [result.suggestion] : []),
     }
   } finally {
     loading.value = false

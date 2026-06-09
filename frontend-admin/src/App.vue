@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+import { useTestStore } from '@/stores/test'
 import { computed } from 'vue'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+const testStore = useTestStore()
 
 const showNav = computed(() => route.name !== 'Login' && route.name !== 'Dashboard')
 
 function handleLogout() {
   userStore.logout()
+  // 退出登录时同步清空本次测评结果缓存，避免下个用户看到他人结果
+  testStore.clearResult()
   router.push('/login')
 }
 </script>
