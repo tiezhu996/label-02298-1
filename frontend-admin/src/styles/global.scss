@@ -1,0 +1,138 @@
+@use './variables' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: $color-bg-page; // Deep Space Blue
+  color: $color-text-main;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  &:hover {
+    color: $color-primary-light;
+    text-shadow: 0 0 8px rgba(121, 255, 239, 0.6);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2); // Light thumb for dark bg
+  border-radius: 3px;
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+// Element Plus Overrides (Deep Space Tech)
+.el-button--primary {
+  background: $gradient-primary !important;
+  border: none !important;
+  color: $color-text-inverse !important; // Dark text on bright button
+  font-weight: 600 !important;
+  border-radius: $radius-sm !important; // Sharp tech feel
+  box-shadow: 0 0 10px rgba(0, 209, 178, 0.4);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 209, 178, 0.6);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.el-input__wrapper {
+  background: $color-bg-card !important;
+  border: 1px solid $color-border !important;
+  box-shadow: none !important;
+  border-radius: $radius-sm !important;
+  transition: all 0.3s ease;
+  
+  &:hover, &.is-focus {
+    border-color: $color-primary !important;
+    box-shadow: 0 0 8px rgba(0, 209, 178, 0.2) !important;
+  }
+  
+  .el-input__inner {
+    color: $color-text-main !important;
+    &::placeholder {
+      color: $color-text-light !important;
+    }
+  }
+}
+
+.el-card {
+  background-color: $color-bg-card !important;
+  border: 1px solid $color-border !important;
+  color: $color-text-main !important;
+  border-radius: $radius-md !important;
+}
+
+.el-message-box {
+  background: $color-bg-card !important;
+  border: 1px solid $color-border !important;
+  border-radius: $radius-md !important;
+  box-shadow: $shadow-card !important;
+  
+  .el-message-box__title {
+    color: $color-text-main !important;
+  }
+  .el-message-box__message {
+    color: $color-text-light !important;
+  }
+  .el-message-box__btns {
+    .el-button--primary {
+        background: $gradient-primary !important;
+    }
+  }
+}
+
+.el-dialog {
+  background: $color-bg-card !important;
+  border: 1px solid $color-border !important;
+  
+  .el-dialog__title {
+    color: $color-text-main !important;
+  }
+  .el-dialog__body {
+    color: $color-text-main !important;
+  }
+}
+
+// Page Transitions
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}

@@ -1,0 +1,49 @@
+// Color System - Deep Space Tech based on Style Guide
+
+// Primary
+$color-primary: #00D1B2; // Neon Blue Start
+$color-primary-light: #79FFEF; // Neon Blue End
+$color-secondary: #151525; // Surface Blue
+
+// Backgrounds
+$color-bg-page: #0A0A16; // Deep Space Blue
+$color-bg-card: #151525; // Surface Blue
+$color-bg-card-hover: #1E1E30; // Slightly lighter surface
+
+// Text
+$color-text-main: #F5F7FA; // Light Grey White
+$color-text-light: #8899A6; // Cool Grey
+$color-text-inverse: #0A0A16; // Dark text for bright buttons
+
+// Accents
+$color-accent: #00D1B2; // Neon Blue
+$color-info: #40C4FF;
+$color-neutral: #8899A6;
+
+// Status
+$color-success: #00E676;
+$color-warning: #FFAB00;
+$color-danger: #FF5252;
+
+// Border
+$color-border: #2A2A3A; // Dark border
+
+// Mappings for compatibility
+$color-bg-deep: $color-bg-page;
+$color-text: $color-text-main;
+$color-text-secondary: $color-text-light;
+
+// Gradients
+$gradient-primary: linear-gradient(135deg, #00D1B2 0%, #79FFEF 100%);
+$gradient-accent: linear-gradient(135deg, #00D1B2, #79FFEF);
+$gradient-bg: linear-gradient(180deg, #0A0A16 0%, #151525 100%);
+
+// Radius
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+
+// Shadows (Dark Mode Glows)
+$shadow-card: 0 8px 24px rgba(0, 0, 0, 0.4);
+$shadow-hover: 0 0 15px rgba(0, 209, 178, 0.2);
