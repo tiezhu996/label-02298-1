@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, onMounted, nextTick, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import * as echarts from 'echarts'
@@ -14,29 +14,36 @@ const loading = ref(true)
 const radarRef = ref<HTMLDivElement | null>(null)
 const barRef = ref<HTMLDivElement | null>(null)
 
+const latestResult = computed(() => testStore.latestResult)
+
 onMounted(async () => {
-  if (!testStore.latestResult) {
+  if (!latestResult.value) {
     router.push('/')
     return
   }
   try {
-    const res = await getReportApi(testStore.latestResult.id)
+    const res = await getReportApi(latestResult.value.id)
     if (res.code === 200) {
-      report.value = res.data
+      report.value = {
+        ...res.data,
+        testResult: latestResult.value,
+      }
     }
   } finally {
     loading.value = false
-    // 等待 DOM 完全渲染后再初始化图表
     await nextTick()
     setTimeout(() => initCharts(), 200)
   }
 })
 
 function initCharts() {
-  if (!report.value) return
-  const { chartData } = report.value
+  if (!report.value || !latestResult.value) return
+  const chartData = latestResult.value.dimensions.map(d => ({
+    name: d.name,
+    value: d.score,
+    max: d.maxScore,
+  }))
 
-  // 雷达图
   if (radarRef.value && radarRef.value.offsetWidth > 0) {
     const radar = echarts.init(radarRef.value, undefined, { renderer: 'canvas' })
     radar.setOption({
@@ -63,7 +70,6 @@ function initCharts() {
     window.addEventListener('resize', () => radar.resize())
   }
 
-  // 柱状图
   if (barRef.value && barRef.value.offsetWidth > 0) {
     const bar = echarts.init(barRef.value, undefined, { renderer: 'canvas' })
     bar.setOption({
