@@ -20,7 +20,7 @@ onMounted(async () => {
     return
   }
   try {
-    const res = await getReportApi(testStore.latestResult.id)
+    const res = await getReportApi(testStore.latestResult)
     if (res.code === 200) {
       report.value = res.data
     }
