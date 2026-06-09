@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+import { useTestStore } from '@/stores/test'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -54,7 +55,9 @@ const router = createRouter({
 
 router.beforeEach((to, _from, next) => {
   const userStore = useUserStore()
+  const testStore = useTestStore()
   userStore.restoreSession()
+  testStore.restoreResult()
 
   if (to.meta.guest) {
     return next()
